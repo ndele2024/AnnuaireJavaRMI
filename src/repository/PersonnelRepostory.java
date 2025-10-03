@@ -41,23 +41,45 @@ public class PersonnelRepostory implements IActionPersonnel {
         return connexionBd.executeselectByCategorie(categorie);
     }
 
+//    @Override
+//    public List<PersonnelDto> selectByDomaine(String domaine) {
+//        return null;
+//    }
+
     @Override
-    public List<PersonnelDto> selectByDomaine(String domaine) {
-        return null;
+    public List<Personnel> selectByDomaine(String domaine) {
+        return connexionBd.executeselectByDomaine(domaine.toLowerCase());
     }
+
+
+//    @Override
+//    public boolean addToRedList(String matricule) {
+//        return false;
+//    }
+//
+//    @Override
+//    public boolean deleteToRedList(String matricule) {
+//        return false;
+//    }
+//
+//    @Override
+//    public boolean isInRedList(String matricule) {
+//        return false;
+//    }
 
     @Override
     public boolean addToRedList(String matricule) {
-        return false;
+        return connexionBd.executeAddToRedList(matricule) == 1;
     }
 
     @Override
     public boolean deleteToRedList(String matricule) {
-        return false;
+        return connexionBd.executeRemoveToRedList(matricule) == 1;
     }
 
     @Override
     public boolean isInRedList(String matricule) {
-        return false;
+        return connexionBd.executeInRedList(matricule);
     }
+
 }

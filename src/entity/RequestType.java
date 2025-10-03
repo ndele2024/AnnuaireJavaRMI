@@ -4,5 +4,5 @@ public enum RequestType {
     GET,
     POST,
     PUT,
-    DETETE
+    DELETE
 }

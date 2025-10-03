@@ -195,63 +195,188 @@ public class ConnexionBd implements IActionDb {
         return personnelList;
     }
 
-    public List<Personnel> executeselectByCategorie(String text) {
+//    public List<Personnel> executeselectByCategorie(String text) {
+//        String sql = """
+//        SELECT matricule, nom, prenom, categorie, email, phone, domaine
+//        FROM personnel
+//        WHERE nom LIKE ? OR prenom LIKE ? OR email LIKE ? OR categorie LIKE ?
+//        """;
+//
+//        List<Personnel> personnelList = new ArrayList<>();
+//
+//        try {
+//            PreparedStatement stmt = connection.prepareStatement(sql);
+//
+//            String likeTerm = "%" + text + "%";
+//            stmt.setString(1, likeTerm);
+//            stmt.setString(2, likeTerm);
+//            stmt.setString(3, likeTerm);
+//            stmt.setString(4, likeTerm);
+//
+//            try (ResultSet rs = stmt.executeQuery()) {
+//                while (rs.next()) {
+//                    Personnel personnel = new Personnel();
+//                    personnel.setMatricule(rs.getString("matricule"));
+//                    personnel.setNom(rs.getString("nom"));
+//                    personnel.setPrenom(rs.getString("prenom"));
+//                    personnel.setCategorie(Categorie.valueOf(rs.getString("categorie")));
+//                    personnel.setEmail(rs.getString("email"));
+//                    personnel.setPhone(rs.getString("phone"));
+//                    personnel.setDomaine(rs.getString("domaine"));
+//                    personnel.setRouge(rs.getBoolean("isrouge"));
+//                    personnelList.add(personnel);
+//                }
+//            }
+//        } catch (SQLException e) {
+//            System.out.println("erreur d'execution de la requete");
+//            //throw new RuntimeException(e);
+//        }
+//        return personnelList;
+//    }
+
+    public List<Personnel> executeselectByCategorie(String categorie) {
         String sql = """
-        SELECT matricule, nom, prenom, categorie, email, phone, domaine
+        SELECT matricule, nom, prenom, categorie, email, phone, domaine, isrouge
         FROM personnel
-        WHERE nom LIKE ? OR prenom LIKE ? OR email LIKE ? OR categorie LIKE ?
+        WHERE LOWER(categorie) = ?
         """;
 
         List<Personnel> personnelList = new ArrayList<>();
+        open();
+        if (connection != null){
+            try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+                stmt.setString(1, categorie.toLowerCase());
 
-        try {
-            PreparedStatement stmt = connection.prepareStatement(sql);
-
-            String likeTerm = "%" + text + "%";
-            stmt.setString(1, likeTerm);
-            stmt.setString(2, likeTerm);
-            stmt.setString(3, likeTerm);
-            stmt.setString(4, likeTerm);
-
-            try (ResultSet rs = stmt.executeQuery()) {
-                while (rs.next()) {
-                    Personnel personnel = new Personnel();
-                    personnel.setMatricule(rs.getString("matricule"));
-                    personnel.setNom(rs.getString("nom"));
-                    personnel.setPrenom(rs.getString("prenom"));
-                    personnel.setCategorie(Categorie.valueOf(rs.getString("categorie")));
-                    personnel.setEmail(rs.getString("email"));
-                    personnel.setPhone(rs.getString("phone"));
-                    personnel.setDomaine(rs.getString("domaine"));
-                    personnel.setRouge(rs.getBoolean("isrouge"));
-                    personnelList.add(personnel);
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        Personnel p = new Personnel();
+                        p.setMatricule(rs.getString("matricule"));
+                        p.setNom(rs.getString("nom"));
+                        p.setPrenom(rs.getString("prenom"));
+                        p.setCategorie(Categorie.valueOf(rs.getString("categorie").toUpperCase()));
+                        p.setEmail(rs.getString("email"));
+                        p.setPhone(rs.getString("phone"));
+                        p.setDomaine(rs.getString("domaine"));
+                        p.setRouge(rs.getBoolean("isrouge"));
+                        personnelList.add(p);
+                    }
                 }
+            } catch (SQLException e) {
+                System.out.println("erreur d'execution de la requete: " + e.getMessage());
             }
-        } catch (SQLException e) {
-            System.out.println("erreur d'execution de la requete");
-            //throw new RuntimeException(e);
         }
+        closeConnection();
         return personnelList;
     }
 
+
+//    @Override
+//    public List<Personnel> executeselectByDomaine(String text) {
+//        return null;
+//    }
+
     @Override
-    public List<Personnel> executeselectByDomaine(String text) {
-        return null;
+    public List<Personnel> executeselectByDomaine(String domaine) {
+        String sql = """
+        SELECT matricule, nom, prenom, categorie, email, phone, domaine, isrouge
+        FROM personnel
+        WHERE LOWER(domaine) LIKE ?
+        """;
+
+        List<Personnel> list = new ArrayList<>();
+        open();
+        if (connection != null) {
+            try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+                stmt.setString(1, "%" + domaine.toLowerCase() + "%");
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        Personnel p = new Personnel();
+                        p.setMatricule(rs.getString("matricule"));
+                        p.setNom(rs.getString("nom"));
+                        p.setPrenom(rs.getString("prenom"));
+                        p.setCategorie(Categorie.valueOf(rs.getString("categorie").toUpperCase()));
+                        p.setEmail(rs.getString("email"));
+                        p.setPhone(rs.getString("phone"));
+                        p.setDomaine(rs.getString("domaine"));
+                        p.setRouge(rs.getBoolean("isrouge"));
+                        list.add(p);
+                    }
+                }
+            } catch (SQLException e) {
+                System.out.println("erreur d'execution de la requete: " + e.getMessage());
+            }
+        }
+        closeConnection();
+        return list;
     }
+
+//    @Override
+//    public int executeAddToRedList(String matricule) {
+//        return 0;
+//    }
+//
+//    @Override
+//    public int executeRemoveToRedList(String matricule) {
+//        return 0;
+//    }
+//
+//    @Override
+//    public boolean executeInRedList(String matricule) {
+//        return false;
+//    }
 
     @Override
     public int executeAddToRedList(String matricule) {
-        return 0;
+        String sql = "UPDATE personnel SET isrouge = 1 WHERE matricule = ?";
+        int ret = 0;
+        open();
+        if (connection != null) {
+            try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+                stmt.setString(1, matricule);
+                ret = (stmt.executeUpdate() == 1) ? 1 : 0;
+            } catch (SQLException e) {
+                System.out.println("Erreur addToRedList: " + e.getMessage());
+            }
+        } else ret = 2;
+        closeConnection();
+        return ret;
     }
 
     @Override
     public int executeRemoveToRedList(String matricule) {
-        return 0;
+        String sql = "UPDATE personnel SET isrouge = 0 WHERE matricule = ?";
+        int ret = 0;
+        open();
+        if (connection != null) {
+            try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+                stmt.setString(1, matricule);
+                ret = (stmt.executeUpdate() == 1) ? 1 : 0;
+            } catch (SQLException e) {
+                System.out.println("Erreur removeToRedList: " + e.getMessage());
+            }
+        } else ret = 2;
+        closeConnection();
+        return ret;
     }
 
     @Override
     public boolean executeInRedList(String matricule) {
-        return false;
+        String sql = "SELECT isrouge FROM personnel WHERE matricule = ?";
+        boolean result = false;
+        open();
+        if (connection != null) {
+            try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+                stmt.setString(1, matricule);
+                try (ResultSet rs = stmt.executeQuery()) {
+                    if (rs.next()) result = rs.getBoolean("isrouge");
+                }
+            } catch (SQLException e) {
+                System.out.println("Erreur inRedList: " + e.getMessage());
+            }
+        }
+        closeConnection();
+        return result;
     }
+
 
 }
