@@ -5,20 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f0564ee5-7efb-4a7c-9a08-121ba32528d6" name="Changes" comment="first commit">
-      <change afterPath="$PROJECT_DIR$/src/TestDb.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/TestRedListMask.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/TestSelectByDomaine.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/65effb57-55bb-440b-bf29-76df4acafbd1.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/65effb57-55bb-440b-bf29-76df4acafbd1.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/net/ClientConsole.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/net/Server.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Serveur.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Serveur.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/personnel.db" beforeDir="false" afterPath="$PROJECT_DIR$/personnel.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/dbconnection/ConnexionBd.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dbconnection/ConnexionBd.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entity/RequestType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/entity/RequestType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repository/GestionnairePersonnel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/GestionnairePersonnel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repository/IActionPersonnel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/IActionPersonnel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repository/PersonnelRepostory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/PersonnelRepostory.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,8 +53,11 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.ClientConsole.executor": "Run",
     "Application.Main.executor": "Run",
+    "Application.Server.executor": "Run",
     "Application.TestDb.executor": "Run",
+    "Application.TestRedListMask.executor": "Run",
     "Application.TestSelectByDomaine.executor": "Run",
     "Downloaded.Files.Path.Enabled": "true",
     "Repository.Attach.Annotations": "false",
@@ -102,7 +95,33 @@
       <recent name="entity" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.TestRedListMask">
+  <component name="RunManager" selected="Application.ClientConsole">
+    <configuration name="ClientConsole" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="net.ClientConsole" />
+      <module name="Serveur" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="net.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Server" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="net.Server" />
+      <module name="Serveur" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="net.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="TestDb" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="TestDb" />
       <module name="Serveur" />
@@ -126,6 +145,8 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.ClientConsole" />
+        <item itemvalue="Application.Server" />
         <item itemvalue="Application.TestRedListMask" />
         <item itemvalue="Application.TestSelectByDomaine" />
         <item itemvalue="Application.TestDb" />
@@ -151,7 +172,7 @@
       <workItem from="1759176779224" duration="413000" />
       <workItem from="1759177206069" duration="12298000" />
       <workItem from="1759360343940" duration="23362000" />
-      <workItem from="1759478682327" duration="4941000" />
+      <workItem from="1759478682327" duration="6476000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
