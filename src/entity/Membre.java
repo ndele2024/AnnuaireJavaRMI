@@ -1,7 +1,7 @@
 package entity;
 
-public class Personnel {
-    private String matricule;
+public class Membre {
+    private String id;
     private  String prenom;
     private String nom;
     private Categorie categorie;
@@ -11,8 +11,8 @@ public class Personnel {
     private boolean isRouge;
 
 
-    public Personnel(String matricule, String prenom, String nom, Categorie categorie, String email, String phone, String domaine) {
-        this.matricule = matricule;
+    public Membre(String id, String prenom, String nom, Categorie categorie, String email, String phone, String domaine) {
+        this.id = id;
         this.prenom = prenom;
         this.nom = nom;
         this.categorie = categorie;
@@ -22,16 +22,16 @@ public class Personnel {
         isRouge = false;
     }
 
-    public Personnel() {
+    public Membre() {
 
     }
 
-    public String getMatricule() {
-        return matricule;
+    public String getId() {
+        return id;
     }
 
-    public void setMatricule(String matricule) {
-        this.matricule = matricule;
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getPrenom() {
@@ -93,7 +93,7 @@ public class Personnel {
     @Override
     public String toString() {
         return "Personnel{" +
-                "matricule='" + matricule + '\'' +
+                "id='" + id + '\'' +
                 ", prenom='" + prenom + '\'' +
                 ", nom='" + nom + '\'' +
                 ", categorie=" + categorie +

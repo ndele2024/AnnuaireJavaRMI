@@ -1,36 +1,36 @@
 import dbconnection.ConnexionBd;
-import dto.PersonnelDto;
+import dto.MembreDto;
 import entity.Categorie;
-import entity.Personnel;
-import repository.GestionnairePersonnel;
-import repository.PersonnelRepostory;
+import entity.Membre;
+import repository.GestionnaireMembre;
+import repository.MembreRepostory;
 
 import java.util.List;
 
 public class TestRedListMask {
     public static void main(String[] args) {
-        ConnexionBd conn = new ConnexionBd("personnel.db");
-        PersonnelRepostory repo = new PersonnelRepostory(conn);
-        GestionnairePersonnel g = new GestionnairePersonnel(repo);
+        ConnexionBd conn = new ConnexionBd("annuaire.db");
+        MembreRepostory repo = new MembreRepostory(conn);
+        GestionnaireMembre g = new GestionnaireMembre(repo);
 
         // 1) Ajout d'un prof en "Math" (email unique pour éviter conflits)
         String uniq = String.valueOf(System.currentTimeMillis());
-        PersonnelDto dto = new PersonnelDto("Masky", "Prof", Categorie.PROFESSEUR,
+        MembreDto dto = new MembreDto("Masky", "Prof", Categorie.PROFESSEUR,
                 "masky."+uniq+"@uqtr.ca", "5551111", "Math");
         g.add(dto);
 
         // 2) Lire les profs par domaine "math" → devrait contenir notre personne complète
-        List<Personnel> before = g.selectByDomaine("math");
-        Personnel p = before.get(before.size() - 1);
+        List<Membre> before = g.selectByDomaine("math");
+        Membre p = before.get(before.size() - 1);
         System.out.println("AVANT rouge → " + p);
 
         // 3) Le passer en liste rouge
-        String matricule = p.getMatricule();
+        String matricule = p.getId();
         g.addToRedList(matricule);
 
         // 4) Relecture (masquée)
-        List<Personnel> after = g.selectByDomaine("math");
-        Personnel masked = after.get(after.size() - 1);
+        List<Membre> after = g.selectByDomaine("math");
+        Membre masked = after.get(after.size() - 1);
         System.out.println("APRES rouge → nom=" + masked.getNom() +
                 ", prenom=" + masked.getPrenom() +
                 ", email=" + masked.getEmail() +      // devrait être null

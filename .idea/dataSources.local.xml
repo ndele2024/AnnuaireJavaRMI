@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="dataSourceStorageLocal" created-in="IU-243.23654.189">
-    <data-source name="personnel.db" uuid="65effb57-55bb-440b-bf29-76df4acafbd1">
+  <component name="dataSourceStorageLocal" created-in="IU-233.14015.106">
+    <data-source name="annuaire.db" uuid="11a7c996-a7fa-46d0-ad83-62cf8a52930f">
       <database-info product="SQLite" version="3.45.1" jdbc-version="4.2" driver-name="SQLite JDBC" driver-version="3.45.1.0" dbms="SQLITE" exact-version="3.45.1" exact-driver-version="3.45">
         <identifier-quote-string>&quot;</identifier-quote-string>
       </database-info>

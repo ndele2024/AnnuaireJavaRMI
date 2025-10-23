@@ -40,10 +40,10 @@ public class ClientConsole {
                   DOMAIN|motcle
                   AUTH|admin123
                   ADD|prenom;nom;categorie;email;phone;domaine
-                  UPDATE|matricule;prenom;nom;categorie;email;phone;domaine
-                  DELETE|matricule
-                  RED_ADD|matricule
-                  RED_REMOVE|matricule
+                  UPDATE|id;prenom;nom;categorie;email;phone;domaine
+                  DELETE|id
+                  RED_ADD|id
+                  RED_REMOVE|id
                   QUIT
                 """);
     }

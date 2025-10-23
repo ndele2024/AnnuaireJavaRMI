@@ -1,22 +1,22 @@
 package repository;
 
-import dto.PersonnelDto;
-import entity.Personnel;
+import dto.MembreDto;
+import entity.Membre;
 
 import java.util.List;
 
 public interface IActionPersonnel {
 
     //ecriture
-    boolean add(PersonnelDto personnelDto);
-    boolean update(PersonnelDto personnelDto, String matricule);
+    boolean add(MembreDto membreDto);
+    boolean update(MembreDto membreDto, String matricule);
     boolean delete(String matricule);
 
     // Lecture (services 1–3)
-    List<Personnel> find(String text);
-    List<Personnel> selectByCategorie(String categorie);
+    List<Membre> find(String text);
+    List<Membre> selectByCategorie(String categorie);
 //    List<PersonnelDto> selectByDomaine(String domaine);
-    List<Personnel> selectByDomaine(String domaine);
+    List<Membre> selectByDomaine(String domaine);
 
     // Liste rouge (services 7–8)
     boolean addToRedList(String matricule);

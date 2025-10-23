@@ -1,6 +1,6 @@
 package entity;
 
-public class Auxilliaire extends Personnel {
+public class Auxilliaire extends Membre {
     private String officePhone;
     public Auxilliaire(String matricule, String prenom, String nom, Categorie categorie, String email, String phone, String domaine) {
         super(matricule, prenom, nom, categorie, email, phone, domaine);

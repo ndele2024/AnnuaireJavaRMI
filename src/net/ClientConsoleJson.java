@@ -2,11 +2,8 @@ package net;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import entity.Personnel;
-import entity.Request;
-import entity.RequestType;
-import entity.Response;
-import entity.ResponseType;
+import entity.*;
+import entity.Membre;
 
 import java.io.*;
 import java.lang.reflect.Type;
@@ -19,7 +16,7 @@ public class ClientConsoleJson {
         String host = "localhost";
         int port = 5000;
         Gson gson = new Gson();
-        Type listPersonnelType = new TypeToken<List<Personnel>>(){}.getType();
+        Type listPersonnelType = new TypeToken<List<Membre>>(){}.getType();
 
         try (Socket s = new Socket(host, port);
              BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
@@ -73,19 +70,19 @@ public class ClientConsoleJson {
                         if (p.length < 6) { System.out.println("ERR> format: ADD|prenom;nom;categorie;email;phone;domaine"); continue; }
                         req = RequestBuilder.postAdd(p[0], p[1], p[2], p[3], p[4], p[5]);
                     } else if (upper.startsWith("UPDATE|")) {
-                        // UPDATE|matricule;prenom;nom;categorie;email;phone;domaine
+                        // UPDATE|id;prenom;nom;categorie;email;phone;domaine
                         String[] p = line.substring(7).split(";", -1);
-                        if (p.length < 7) { System.out.println("ERR> format: UPDATE|matricule;prenom;nom;categorie;email;phone;domaine"); continue; }
+                        if (p.length < 7) { System.out.println("ERR> format: UPDATE|id;prenom;nom;categorie;email;phone;domaine"); continue; }
                         req = RequestBuilder.putUpdate(p[0], p[1], p[2], p[3], p[4], p[5], p[6]);
                     } else if (upper.startsWith("DELETE|")) {
-                        String matricule = line.substring(7).trim();
-                        req = RequestBuilder.delDelete(matricule);
+                        String id = line.substring(7).trim();
+                        req = RequestBuilder.delDelete(id);
                     } else if (upper.startsWith("RED_ADD|")) {
-                        String matricule = line.substring(8).trim();
-                        req = RequestBuilder.postRedAdd(matricule);
+                        String id = line.substring(8).trim();
+                        req = RequestBuilder.postRedAdd(id);
                     } else if (upper.startsWith("RED_REMOVE|")) {
-                        String matricule = line.substring(11).trim();
-                        req = RequestBuilder.delRedRemove(matricule);
+                        String id = line.substring(11).trim();
+                        req = RequestBuilder.delRedRemove(id);
                     } else {
                         System.out.println("ERR> commande inconnue. Tape HELP");
                         continue;
@@ -93,6 +90,7 @@ public class ClientConsoleJson {
 
                     // envoyer la requête JSON
                     String reqJson = gson.toJson(req);
+                    //System.out.println("requete client : "+reqJson);
                     out.println(reqJson);
 
                     // lire la réponse JSON
@@ -104,7 +102,7 @@ public class ClientConsoleJson {
                         // si data est une liste JSON, on l’affiche joliment
                         String data = resp.getData();
                         if (data != null && data.trim().startsWith("[")) {
-                            List<Personnel> list = gson.fromJson(data, listPersonnelType);
+                            List<Membre> list = gson.fromJson(data, listPersonnelType);
                             printList(list);
                         } else {
                             System.out.println("OK> " + (data == null ? "" : data));
@@ -135,21 +133,21 @@ public class ClientConsoleJson {
                   DOMAIN|motcle
                   AUTH|admin123
                   ADD|prenom;nom;categorie;email;phone;domaine
-                  UPDATE|matricule;prenom;nom;categorie;email;phone;domaine
-                  DELETE|matricule
-                  RED_ADD|matricule
-                  RED_REMOVE|matricule
+                  UPDATE|id;prenom;nom;categorie;email;phone;domaine
+                  DELETE|id
+                  RED_ADD|id
+                  RED_REMOVE|id
                 """);
     }
 
-    private static void printList(List<Personnel> list) {
+    private static void printList(List<Membre> list) {
         if (list == null || list.isEmpty()) {
             System.out.println("OK> (aucun résultat)");
             return;
         }
-        for (Personnel p : list) {
+        for (Membre p : list) {
             String line = String.join(" | ",
-                    nullToEmpty(p.getMatricule()),
+                    nullToEmpty(p.getId()),
                     (nullToEmpty(p.getPrenom()) + " " + nullToEmpty(p.getNom())).trim(),
                     p.getCategorie() != null ? p.getCategorie().toString() : "",
                     nullToEmpty(p.getEmail()),
@@ -200,10 +198,10 @@ public class ClientConsoleJson {
             return make(RequestType.POST, data);
         }
 
-        static Request putUpdate(String matricule, String prenom, String nom, String categorie, String email, String phone, String domaine) {
+        static Request putUpdate(String id, String prenom, String nom, String categorie, String email, String phone, String domaine) {
             Map<String,Object> data = new LinkedHashMap<>();
             data.put("op","UPDATE");
-            data.put("matricule", matricule);
+            data.put("id", id);
             data.put("prenom", prenom);
             data.put("nom", nom);
             data.put("categorie", categorie);
@@ -213,18 +211,18 @@ public class ClientConsoleJson {
             return make(RequestType.PUT, data);
         }
 
-        static Request delDelete(String matricule) {
-            Map<String,Object> data = Map.of("op","DELETE","matricule", matricule);
+        static Request delDelete(String id) {
+            Map<String,Object> data = Map.of("op","DELETE","id", id);
             return make(RequestType.DELETE, data);
         }
 
-        static Request delRedRemove(String matricule) {
-            Map<String,Object> data = Map.of("op","RED_REMOVE","matricule", matricule);
+        static Request delRedRemove(String id) {
+            Map<String,Object> data = Map.of("op","RED_REMOVE","id", id);
             return make(RequestType.DELETE, data);
         }
 
-        static Request postRedAdd(String matricule) {
-            Map<String,Object> data = Map.of("op","RED_ADD","matricule", matricule);
+        static Request postRedAdd(String id) {
+            Map<String,Object> data = Map.of("op","RED_ADD","id", id);
             return make(RequestType.POST, data);
         }
 

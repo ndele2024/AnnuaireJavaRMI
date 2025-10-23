@@ -3,6 +3,6 @@
   <component name="SqlDialectMappings">
     <file url="file://$PROJECT_DIR$/db.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/src/dbconnection/ConnexionBd.java" dialect="GenericSQL" />
-    <file url="file://$PROJECT_DIR$/src/repository/PersonnelRepostory.java" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/src/repository/MembreRepostory.java" dialect="GenericSQL" />
   </component>
 </project>

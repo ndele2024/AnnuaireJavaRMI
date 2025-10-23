@@ -2,9 +2,7 @@ package dto;
 
 import entity.Categorie;
 
-import java.util.List;
-
-public class PersonnelDto {
+public class MembreDto {
     private  String prenom;
     private String nom;
     private Categorie categorie;
@@ -13,9 +11,9 @@ public class PersonnelDto {
     private String domaine;
     private boolean isrouge;
 
-    public PersonnelDto() {}
+    public MembreDto() {}
 
-    public PersonnelDto(String prenom, String nom, Categorie categorie, String email, String phone, String domaine) {
+    public MembreDto(String prenom, String nom, Categorie categorie, String email, String phone, String domaine) {
         this.prenom = prenom;
         this.nom = nom;
         this.categorie = categorie;

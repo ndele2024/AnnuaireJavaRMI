@@ -1,6 +1,6 @@
 package entity;
 
-public class Professeur extends Personnel {
+public class Professeur extends Membre {
     private String officePhone;
     private String domaine;
 

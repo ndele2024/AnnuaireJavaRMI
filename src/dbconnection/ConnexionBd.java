@@ -1,8 +1,8 @@
 package dbconnection;
 
-import dto.PersonnelDto;
+import dto.MembreDto;
 import entity.Categorie;
-import entity.Personnel;
+import entity.Membre;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -43,24 +43,24 @@ public class ConnexionBd implements IActionDb {
         }
     }
 
-    public int executeInsert(PersonnelDto personnelDto) {
-        String sql = "INSERT INTO personnel(nom, prenom, categorie, email, phone, domaine) VALUES (?, ?, ?, ?, ?, ?)";
+    public int executeInsert(MembreDto membreDto) {
+        String sql = "INSERT INTO membre(nom, prenom, categorie, email, phone, domaine) VALUES (?, ?, ?, ?, ?, ?)";
         int ret = 0;
         open();
         if(connection!=null) {
             try {
                 PreparedStatement stmt = connection.prepareStatement(sql);
 
-                stmt.setString(1, personnelDto.getNom());
-                stmt.setString(2, personnelDto.getPrenom());
-                stmt.setString(3, personnelDto.getCategorie().toString());
-                stmt.setString(4, personnelDto.getEmail());
-                stmt.setString(5, personnelDto.getPhone());
-                stmt.setString(6, personnelDto.getDomaine());
+                stmt.setString(1, membreDto.getNom());
+                stmt.setString(2, membreDto.getPrenom());
+                stmt.setString(3, membreDto.getCategorie().toString().toUpperCase());
+                stmt.setString(4, membreDto.getEmail());
+                stmt.setString(5, membreDto.getPhone());
+                stmt.setString(6, membreDto.getDomaine().toUpperCase());
 
                 if(stmt.executeUpdate() == 1) {
                     System.out.println("Personnel enregistrer avec succes");
-                    System.out.println(personnelDto);
+                    System.out.println(membreDto);
                     ret = 1;
                 }
                 else
@@ -80,35 +80,35 @@ public class ConnexionBd implements IActionDb {
         return ret;
     }
 
-    public int executeUpdate(PersonnelDto personnelDto, String matricule) {
-        String sql = "UPDATE personnel SET " +
+    public int executeUpdate(MembreDto membreDto, String id) {
+        String sql = "UPDATE membre SET " +
                 "nom=?," +
                 "prenom=?," +
                 "categorie=?," +
                 "email=?," +
                 "phone=?," +
                 "domaine=?" +
-                "WHERE matricule=?";
+                "WHERE id=?";
         int ret = 0;
         open();
         if(connection!=null) {
             try {
                 PreparedStatement stmt = connection.prepareStatement(sql);
 
-                stmt.setString(1, personnelDto.getNom());
-                stmt.setString(2, personnelDto.getPrenom());
-                stmt.setString(3, personnelDto.getCategorie().toString());
-                stmt.setString(4, personnelDto.getEmail());
-                stmt.setString(5, personnelDto.getPhone());
-                stmt.setString(6, personnelDto.getDomaine());
-                stmt.setString(7, matricule);
+                stmt.setString(1, membreDto.getNom());
+                stmt.setString(2, membreDto.getPrenom());
+                stmt.setString(3, membreDto.getCategorie().toString().toUpperCase());
+                stmt.setString(4, membreDto.getEmail());
+                stmt.setString(5, membreDto.getPhone());
+                stmt.setString(6, membreDto.getDomaine().toUpperCase());
+                stmt.setString(7, id);
 
                 if(stmt.executeUpdate() == 1) {
                     System.out.println("Personnel Modifier avec succes");
                     ret = 1;
                 }
                 else
-                    System.out.println("personnel introuvable");
+                    System.out.println("membre introuvable");
 
             } catch (SQLException e) {
                 System.out.println("impossible d'exécuter la requete"); //ret = 0
@@ -124,21 +124,21 @@ public class ConnexionBd implements IActionDb {
         return ret;
     }
 
-    public int executeDetele(String matricule) {
-        String sql = "DELETE FROM personnel WHERE matricule=?";
+    public int executeDetele(String id) {
+        String sql = "DELETE FROM membre WHERE id=?";
         int ret = 0;
         open();
         if(connection!=null) {
             try {
                 PreparedStatement stmt = connection.prepareStatement(sql);
-                stmt.setString(1, matricule);
+                stmt.setString(1, id);
 
                 if(stmt.executeUpdate() == 1) {
                     System.out.println("Personnel Supprimé avec succes");
                     ret = 1;
                 }
                 else
-                    System.out.println("personnel introuvable");
+                    System.out.println("membre introuvable");
 
             } catch (SQLException e) {
                 System.out.println("impossible d'exécuter la requete"); //ret = 0
@@ -154,14 +154,14 @@ public class ConnexionBd implements IActionDb {
         return ret;
     }
 
-    public List<Personnel> executeFind(String text) {
+    public List<Membre> executeFind(String text) {
         String sql = """
-        SELECT matricule, nom, prenom, categorie, email, phone, domaine
-        FROM personnel
+        SELECT id, nom, prenom, categorie, email, phone, domaine
+        FROM membre
         WHERE LOWER(nom) LIKE ? OR LOWER(prenom) LIKE ? OR LOWER(email) LIKE ? OR LOWER(categorie) LIKE ?
         """;
 
-        List<Personnel> personnelList = new ArrayList<>();
+        List<Membre> membreList = new ArrayList<>();
         open();
         if (connection != null){
             try {
@@ -175,15 +175,15 @@ public class ConnexionBd implements IActionDb {
 
                 try (ResultSet rs = stmt.executeQuery()) {
                     while (rs.next()) {
-                        Personnel personnel = new Personnel();
-                        personnel.setMatricule(rs.getString("matricule"));
-                        personnel.setNom(rs.getString("nom"));
-                        personnel.setPrenom(rs.getString("prenom"));
-                        personnel.setCategorie(Categorie.valueOf(rs.getString("categorie").toUpperCase()));
-                        personnel.setEmail(rs.getString("email"));
-                        personnel.setPhone(rs.getString("phone"));
-                        personnel.setDomaine(rs.getString("domaine"));
-                        personnelList.add(personnel);
+                        Membre membre = new Membre();
+                        membre.setId(rs.getString("id"));
+                        membre.setNom(rs.getString("nom"));
+                        membre.setPrenom(rs.getString("prenom"));
+                        membre.setCategorie(Categorie.valueOf(rs.getString("categorie").toUpperCase()));
+                        membre.setEmail(rs.getString("email"));
+                        membre.setPhone(rs.getString("phone"));
+                        membre.setDomaine(rs.getString("domaine"));
+                        membreList.add(membre);
                     }
                 }
             } catch (SQLException e) {
@@ -192,56 +192,17 @@ public class ConnexionBd implements IActionDb {
             }
         }
         closeConnection();
-        return personnelList;
+        return membreList;
     }
 
-//    public List<Personnel> executeselectByCategorie(String text) {
-//        String sql = """
-//        SELECT matricule, nom, prenom, categorie, email, phone, domaine
-//        FROM personnel
-//        WHERE nom LIKE ? OR prenom LIKE ? OR email LIKE ? OR categorie LIKE ?
-//        """;
-//
-//        List<Personnel> personnelList = new ArrayList<>();
-//
-//        try {
-//            PreparedStatement stmt = connection.prepareStatement(sql);
-//
-//            String likeTerm = "%" + text + "%";
-//            stmt.setString(1, likeTerm);
-//            stmt.setString(2, likeTerm);
-//            stmt.setString(3, likeTerm);
-//            stmt.setString(4, likeTerm);
-//
-//            try (ResultSet rs = stmt.executeQuery()) {
-//                while (rs.next()) {
-//                    Personnel personnel = new Personnel();
-//                    personnel.setMatricule(rs.getString("matricule"));
-//                    personnel.setNom(rs.getString("nom"));
-//                    personnel.setPrenom(rs.getString("prenom"));
-//                    personnel.setCategorie(Categorie.valueOf(rs.getString("categorie")));
-//                    personnel.setEmail(rs.getString("email"));
-//                    personnel.setPhone(rs.getString("phone"));
-//                    personnel.setDomaine(rs.getString("domaine"));
-//                    personnel.setRouge(rs.getBoolean("isrouge"));
-//                    personnelList.add(personnel);
-//                }
-//            }
-//        } catch (SQLException e) {
-//            System.out.println("erreur d'execution de la requete");
-//            //throw new RuntimeException(e);
-//        }
-//        return personnelList;
-//    }
-
-    public List<Personnel> executeselectByCategorie(String categorie) {
+    public List<Membre> executeselectByCategorie(String categorie) {
         String sql = """
-        SELECT matricule, nom, prenom, categorie, email, phone, domaine, isrouge
-        FROM personnel
+        SELECT id, nom, prenom, categorie, email, phone, domaine, isrouge
+        FROM membre
         WHERE LOWER(categorie) = ?
         """;
 
-        List<Personnel> personnelList = new ArrayList<>();
+        List<Membre> membreList = new ArrayList<>();
         open();
         if (connection != null){
             try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -249,8 +210,8 @@ public class ConnexionBd implements IActionDb {
 
                 try (ResultSet rs = stmt.executeQuery()) {
                     while (rs.next()) {
-                        Personnel p = new Personnel();
-                        p.setMatricule(rs.getString("matricule"));
+                        Membre p = new Membre();
+                        p.setId(rs.getString("id"));
                         p.setNom(rs.getString("nom"));
                         p.setPrenom(rs.getString("prenom"));
                         p.setCategorie(Categorie.valueOf(rs.getString("categorie").toUpperCase()));
@@ -258,7 +219,7 @@ public class ConnexionBd implements IActionDb {
                         p.setPhone(rs.getString("phone"));
                         p.setDomaine(rs.getString("domaine"));
                         p.setRouge(rs.getBoolean("isrouge"));
-                        personnelList.add(p);
+                        membreList.add(p);
                     }
                 }
             } catch (SQLException e) {
@@ -266,32 +227,29 @@ public class ConnexionBd implements IActionDb {
             }
         }
         closeConnection();
-        return personnelList;
+        return membreList;
     }
 
 
-//    @Override
-//    public List<Personnel> executeselectByDomaine(String text) {
-//        return null;
-//    }
-
     @Override
-    public List<Personnel> executeselectByDomaine(String domaine) {
+    public List<Membre> executeselectByDomaine(String domaine) {
+        String cat = "PROFESSEUR";
         String sql = """
-        SELECT matricule, nom, prenom, categorie, email, phone, domaine, isrouge
-        FROM personnel
-        WHERE LOWER(domaine) LIKE ?
+        SELECT id, nom, prenom, categorie, email, phone, domaine, isrouge
+        FROM membre
+        WHERE LOWER(domaine) LIKE ? AND LOWER(categorie) = ?
         """;
 
-        List<Personnel> list = new ArrayList<>();
+        List<Membre> list = new ArrayList<>();
         open();
         if (connection != null) {
             try (PreparedStatement stmt = connection.prepareStatement(sql)) {
                 stmt.setString(1, "%" + domaine.toLowerCase() + "%");
+                stmt.setString(2, cat.toLowerCase());
                 try (ResultSet rs = stmt.executeQuery()) {
                     while (rs.next()) {
-                        Personnel p = new Personnel();
-                        p.setMatricule(rs.getString("matricule"));
+                        Membre p = new Membre();
+                        p.setId(rs.getString("id"));
                         p.setNom(rs.getString("nom"));
                         p.setPrenom(rs.getString("prenom"));
                         p.setCategorie(Categorie.valueOf(rs.getString("categorie").toUpperCase()));
@@ -310,29 +268,14 @@ public class ConnexionBd implements IActionDb {
         return list;
     }
 
-//    @Override
-//    public int executeAddToRedList(String matricule) {
-//        return 0;
-//    }
-//
-//    @Override
-//    public int executeRemoveToRedList(String matricule) {
-//        return 0;
-//    }
-//
-//    @Override
-//    public boolean executeInRedList(String matricule) {
-//        return false;
-//    }
-
     @Override
-    public int executeAddToRedList(String matricule) {
-        String sql = "UPDATE personnel SET isrouge = 1 WHERE matricule = ?";
+    public int executeAddToRedList(String id) {
+        String sql = "UPDATE membre SET isrouge = 1 WHERE id = ?";
         int ret = 0;
         open();
         if (connection != null) {
             try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-                stmt.setString(1, matricule);
+                stmt.setString(1, id);
                 ret = (stmt.executeUpdate() == 1) ? 1 : 0;
             } catch (SQLException e) {
                 System.out.println("Erreur addToRedList: " + e.getMessage());
@@ -343,13 +286,13 @@ public class ConnexionBd implements IActionDb {
     }
 
     @Override
-    public int executeRemoveToRedList(String matricule) {
-        String sql = "UPDATE personnel SET isrouge = 0 WHERE matricule = ?";
+    public int executeRemoveToRedList(String id) {
+        String sql = "UPDATE membre SET isrouge = 0 WHERE id = ?";
         int ret = 0;
         open();
         if (connection != null) {
             try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-                stmt.setString(1, matricule);
+                stmt.setString(1, id);
                 ret = (stmt.executeUpdate() == 1) ? 1 : 0;
             } catch (SQLException e) {
                 System.out.println("Erreur removeToRedList: " + e.getMessage());
@@ -360,13 +303,13 @@ public class ConnexionBd implements IActionDb {
     }
 
     @Override
-    public boolean executeInRedList(String matricule) {
-        String sql = "SELECT isrouge FROM personnel WHERE matricule = ?";
+    public boolean executeInRedList(String id) {
+        String sql = "SELECT isrouge FROM membre WHERE id = ?";
         boolean result = false;
         open();
         if (connection != null) {
             try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-                stmt.setString(1, matricule);
+                stmt.setString(1, id);
                 try (ResultSet rs = stmt.executeQuery()) {
                     if (rs.next()) result = rs.getBoolean("isrouge");
                 }
