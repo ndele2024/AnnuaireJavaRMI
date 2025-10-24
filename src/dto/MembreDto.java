@@ -7,17 +7,19 @@ public class MembreDto {
     private String nom;
     private Categorie categorie;
     private String email;
+    private String matricule;
     private String phone;
     private String domaine;
     private boolean isrouge;
 
     public MembreDto() {}
 
-    public MembreDto(String prenom, String nom, Categorie categorie, String email, String phone, String domaine) {
+    public MembreDto(String prenom, String nom, Categorie categorie, String email, String matricule, String phone, String domaine) {
         this.prenom = prenom;
         this.nom = nom;
         this.categorie = categorie;
         this.email = email;
+        this.matricule = matricule;
         this.phone = phone;
         this.domaine = domaine;
         isrouge = false;
@@ -53,6 +55,14 @@ public class MembreDto {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getMatricule() {
+        return matricule;
+    }
+
+    public void setMatricule(String matricule) {
+        this.matricule = matricule;
     }
 
     public String getPhone() {

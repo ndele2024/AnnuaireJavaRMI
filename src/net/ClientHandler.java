@@ -101,8 +101,8 @@ public class ClientHandler implements Runnable {
                                 }
                                 case "RED_ADD" -> {
                                     if (!isAdmin) { resp = adminOnly(); break; }
-                                    String matricule = payload.get("matricule").getAsString();
-                                    boolean ok = service.addToRedList(matricule);
+                                    String id = payload.get("id").getAsString();
+                                    boolean ok = service.addToRedList(id);
                                     resp = ok ? new Response(ResponseType.OK, "RED_ADDED")
                                             : new Response(ResponseType.ERROR, "RED_ADD_FAILED");
                                 }
@@ -115,9 +115,9 @@ public class ClientHandler implements Runnable {
                                 break;
                             }
                             if (!isAdmin) { resp = adminOnly(); break; }
-                            String matricule = payload.get("matricule").getAsString();
+                            String id = payload.get("id").getAsString();
                             MembreDto dto = dtoFromPayload(payload);
-                            boolean ok = service.update(dto, matricule);
+                            boolean ok = service.update(dto, id);
                             resp = ok ? new Response(ResponseType.OK, "UPDATED")
                                     : new Response(ResponseType.ERROR, "UPDATE_FAILED");
                         }
@@ -126,14 +126,14 @@ public class ClientHandler implements Runnable {
                             if (!isAdmin) { resp = adminOnly(); break; }
                             switch (op) {
                                 case "DELETE" -> {
-                                    String matricule = payload.get("matricule").getAsString();
-                                    boolean ok = service.delete(matricule);
+                                    String id = payload.get("id").getAsString();
+                                    boolean ok = service.delete(id);
                                     resp = ok ? new Response(ResponseType.OK, "DELETED")
                                             : new Response(ResponseType.ERROR, "DELETE_FAILED");
                                 }
                                 case "RED_REMOVE" -> {
-                                    String matricule = payload.get("matricule").getAsString();
-                                    boolean ok = service.deleteToRedList(matricule); // nom conforme à ton repo
+                                    String id = payload.get("id").getAsString();
+                                    boolean ok = service.deleteToRedList(id); // nom conforme à ton repo
                                     resp = ok ? new Response(ResponseType.OK, "RED_REMOVED")
                                             : new Response(ResponseType.ERROR, "RED_REMOVE_FAILED");
                                 }
@@ -176,10 +176,11 @@ public class ClientHandler implements Runnable {
         String nom = p.has("nom") ? p.get("nom").getAsString() : "";
         String cat = p.has("categorie") ? p.get("categorie").getAsString() : "";
         String email = p.has("email") ? p.get("email").getAsString() : "";
+        String matricule = p.has("matricule") ? p.get("matricule").getAsString() : "";
         String phone = p.has("phone") ? p.get("phone").getAsString() : "";
         String domaine = p.has("domaine") ? p.get("domaine").getAsString() : "";
 
         Categorie c = Categorie.valueOf(cat.toUpperCase()); // lève une exception si invalide
-        return new MembreDto(prenom, nom, c, email, phone, domaine);
+        return new MembreDto(prenom, nom, c, email, matricule, phone, domaine);
     }
 }

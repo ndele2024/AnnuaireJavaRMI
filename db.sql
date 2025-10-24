@@ -5,10 +5,10 @@ CREATE TABLE IF NOT EXISTS membre (
     categorie VARCHAR(50) NOT NULL,
     email VARCHAR(150) UNIQUE,
     phone VARCHAR(20) default NULL,
-    matricule VARCHAR(20) default NULL,
     domaine VARCHAR(100) default NULL,
-    isrouge BOOLEAN,
     date_creation DATETIME DEFAULT CURRENT_TIMESTAMP
+    isrouge BOOLEAN,
+    matricule VARCHAR(20) default NULL,
     );
 
 CREATE TRIGGER IF NOT EXISTS generate_id

@@ -7,16 +7,18 @@ public class Membre {
     private Categorie categorie;
     private String email;
     private String phone;
+    private String matricule;
     private String domaine;
     private boolean isRouge;
 
 
-    public Membre(String id, String prenom, String nom, Categorie categorie, String email, String phone, String domaine) {
+    public Membre(String id, String prenom, String nom, Categorie categorie, String email, String matricule, String phone, String domaine) {
         this.id = id;
         this.prenom = prenom;
         this.nom = nom;
         this.categorie = categorie;
         this.email = email;
+        this.matricule = matricule;
         this.phone = phone;
         this.domaine = domaine;
         isRouge = false;
@@ -64,6 +66,14 @@ public class Membre {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getMatricule() {
+        return matricule;
+    }
+
+    public void setMatricule(String matricule) {
+        this.matricule = matricule;
     }
 
     public String getPhone() {

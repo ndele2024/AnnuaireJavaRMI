@@ -4,36 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f0564ee5-7efb-4a7c-9a08-121ba32528d6" name="Changes" comment="first commit">
-      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/net/ClientHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/repository/GestionnaireMembre.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/repository/MembreRepostory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/65effb57-55bb-440b-bf29-76df4acafbd1.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/65effb57-55bb-440b-bf29-76df4acafbd1.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/65effb57-55bb-440b-bf29-76df4acafbd1/storage_v2/_src_/schema/main.uQUzAA.zip" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
+    <list default="true" id="f0564ee5-7efb-4a7c-9a08-121ba32528d6" name="Changes" comment="commit Romuald 22-10-2025">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/annuaire.db" beforeDir="false" afterPath="$PROJECT_DIR$/annuaire.db" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sql" beforeDir="false" afterPath="$PROJECT_DIR$/db.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/personnel.db" beforeDir="false" afterPath="$PROJECT_DIR$/annuaire.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/TestDb.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/TestDb.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/TestRedListMask.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/TestRedListMask.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/TestSelectByDomaine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/TestSelectByDomaine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TestDb.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TestRedListMask.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TestSelectByDomaine.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/dbconnection/ConnexionBd.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dbconnection/ConnexionBd.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/dbconnection/IActionDb.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dbconnection/IActionDb.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/dto/PersonnelDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dto/MembreDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entity/Auxilliaire.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/entity/Auxilliaire.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entity/Etudiant.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/entity/Etudiant.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entity/Personnel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/entity/Membre.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entity/Professeur.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/entity/Professeur.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/net/ClientConsole.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/net/ClientConsole.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/net/ClientConsoleJson.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/net/ClientConsoleJson.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/net/Server.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/net/Server.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repository/GestionnairePersonnel.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repository/IActionPersonnel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/IActionPersonnel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repository/PersonnelRepostory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/dto/MembreDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dto/MembreDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entity/Membre.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/entity/Membre.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/net/ClientHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/net/ClientHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/net/Server.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -177,8 +159,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.ClientConsoleJson" />
         <item itemvalue="Application.Main" />
+        <item itemvalue="Application.ClientConsoleJson" />
         <item itemvalue="Application.ClientConsole" />
         <item itemvalue="Application.Server" />
         <item itemvalue="Application.TestRedListMask" />
@@ -204,7 +186,7 @@
       <workItem from="1759177206069" duration="12298000" />
       <workItem from="1759360343940" duration="23362000" />
       <workItem from="1759478682327" duration="7557000" />
-      <workItem from="1761088889967" duration="23165000" />
+      <workItem from="1761088889967" duration="33603000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
@@ -214,7 +196,15 @@
       <option name="project" value="LOCAL" />
       <updated>1759452569506</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="commit Romuald 22-10-2025">
+      <option name="closed" value="true" />
+      <created>1761184275229</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1761184275229</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -222,6 +212,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="first commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="first commit" />
+    <MESSAGE value="commit Romuald 22-10-2025" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit Romuald 22-10-2025" />
   </component>
 </project>

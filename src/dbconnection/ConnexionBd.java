@@ -44,7 +44,7 @@ public class ConnexionBd implements IActionDb {
     }
 
     public int executeInsert(MembreDto membreDto) {
-        String sql = "INSERT INTO membre(nom, prenom, categorie, email, phone, domaine) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO membre(nom, prenom, categorie, email, phone, domaine, matricule) VALUES (?, ?, ?, ?, ?, ?, ?)";
         int ret = 0;
         open();
         if(connection!=null) {
@@ -57,6 +57,7 @@ public class ConnexionBd implements IActionDb {
                 stmt.setString(4, membreDto.getEmail());
                 stmt.setString(5, membreDto.getPhone());
                 stmt.setString(6, membreDto.getDomaine().toUpperCase());
+                stmt.setString(7, membreDto.getMatricule());
 
                 if(stmt.executeUpdate() == 1) {
                     System.out.println("Personnel enregistrer avec succes");
@@ -86,6 +87,7 @@ public class ConnexionBd implements IActionDb {
                 "prenom=?," +
                 "categorie=?," +
                 "email=?," +
+                "matricule=?," +
                 "phone=?," +
                 "domaine=?" +
                 "WHERE id=?";
@@ -99,9 +101,10 @@ public class ConnexionBd implements IActionDb {
                 stmt.setString(2, membreDto.getPrenom());
                 stmt.setString(3, membreDto.getCategorie().toString().toUpperCase());
                 stmt.setString(4, membreDto.getEmail());
-                stmt.setString(5, membreDto.getPhone());
-                stmt.setString(6, membreDto.getDomaine().toUpperCase());
-                stmt.setString(7, id);
+                stmt.setString(5, membreDto.getMatricule());
+                stmt.setString(6, membreDto.getPhone());
+                stmt.setString(7, membreDto.getDomaine().toUpperCase());
+                stmt.setString(8, id);
 
                 if(stmt.executeUpdate() == 1) {
                     System.out.println("Personnel Modifier avec succes");
@@ -156,7 +159,7 @@ public class ConnexionBd implements IActionDb {
 
     public List<Membre> executeFind(String text) {
         String sql = """
-        SELECT id, nom, prenom, categorie, email, phone, domaine
+        SELECT id, nom, prenom, categorie, email, matricule, phone, domaine, isrouge
         FROM membre
         WHERE LOWER(nom) LIKE ? OR LOWER(prenom) LIKE ? OR LOWER(email) LIKE ? OR LOWER(categorie) LIKE ?
         """;
@@ -181,8 +184,10 @@ public class ConnexionBd implements IActionDb {
                         membre.setPrenom(rs.getString("prenom"));
                         membre.setCategorie(Categorie.valueOf(rs.getString("categorie").toUpperCase()));
                         membre.setEmail(rs.getString("email"));
+                        membre.setMatricule(rs.getString("matricule"));
                         membre.setPhone(rs.getString("phone"));
                         membre.setDomaine(rs.getString("domaine"));
+                        membre.setRouge(rs.getBoolean("isrouge"));
                         membreList.add(membre);
                     }
                 }
@@ -197,7 +202,7 @@ public class ConnexionBd implements IActionDb {
 
     public List<Membre> executeselectByCategorie(String categorie) {
         String sql = """
-        SELECT id, nom, prenom, categorie, email, phone, domaine, isrouge
+        SELECT id, nom, prenom, categorie, email, matricule, phone, domaine, isrouge
         FROM membre
         WHERE LOWER(categorie) = ?
         """;
@@ -216,6 +221,7 @@ public class ConnexionBd implements IActionDb {
                         p.setPrenom(rs.getString("prenom"));
                         p.setCategorie(Categorie.valueOf(rs.getString("categorie").toUpperCase()));
                         p.setEmail(rs.getString("email"));
+                        p.setMatricule(rs.getString("matricule"));
                         p.setPhone(rs.getString("phone"));
                         p.setDomaine(rs.getString("domaine"));
                         p.setRouge(rs.getBoolean("isrouge"));
@@ -235,7 +241,7 @@ public class ConnexionBd implements IActionDb {
     public List<Membre> executeselectByDomaine(String domaine) {
         String cat = "PROFESSEUR";
         String sql = """
-        SELECT id, nom, prenom, categorie, email, phone, domaine, isrouge
+        SELECT id, nom, prenom, categorie, email, matricule, phone, domaine, isrouge
         FROM membre
         WHERE LOWER(domaine) LIKE ? AND LOWER(categorie) = ?
         """;
@@ -254,6 +260,7 @@ public class ConnexionBd implements IActionDb {
                         p.setPrenom(rs.getString("prenom"));
                         p.setCategorie(Categorie.valueOf(rs.getString("categorie").toUpperCase()));
                         p.setEmail(rs.getString("email"));
+                        p.setMatricule(rs.getString("matricule"));
                         p.setPhone(rs.getString("phone"));
                         p.setDomaine(rs.getString("domaine"));
                         p.setRouge(rs.getBoolean("isrouge"));
