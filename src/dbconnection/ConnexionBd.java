@@ -28,9 +28,6 @@ public class ConnexionBd implements IActionDb {
         }
     }
 
-    //public Connection getConnection () {
-    //    return connection;
-    //}
 
     public void closeConnection() {
         try {
