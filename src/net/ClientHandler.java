@@ -33,6 +33,7 @@ public class ClientHandler implements Runnable {
             out.println(gson.toJson(new Response(ResponseType.OK, "WELCOME_JSON")));
 
             String line;
+            boolean disconnect = false;
             while ((line = in.readLine()) != null) {
                 line = line.trim();
                 if (line.isEmpty()) continue;
@@ -140,6 +141,11 @@ public class ClientHandler implements Runnable {
                                 default -> resp = new Response(ResponseType.ERROR, "Unknown DELETE op");
                             }
                         }
+                        case DISCONNECT -> {
+                            disconnect = true;
+                            resp = new Response(ResponseType.OK, "DISCONNECT");
+                            System.out.println("Client deconnecté");
+                        }
                         default -> resp = new Response(ResponseType.ERROR, "Unsupported method");
                     }
                 } catch (Exception ex) {
@@ -148,6 +154,10 @@ public class ClientHandler implements Runnable {
 
                 // 4) Répondre en JSON
                 out.println(gson.toJson(resp));
+                if (disconnect) {
+                    socket.close();
+                    Thread.currentThread().interrupt();
+                }
             }
 
         } catch (IOException e) {

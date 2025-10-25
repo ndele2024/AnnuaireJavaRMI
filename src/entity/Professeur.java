@@ -4,8 +4,8 @@ public class Professeur extends Membre {
     private String officePhone;
     private String domaine;
 
-    public Professeur(String matricule, String prenom, String nom, Categorie categorie, String email, String phone, String domaine) {
-        super(matricule, prenom, nom, categorie, email, phone, domaine);
+    public Professeur(String id, String prenom, String nom, Categorie categorie, String email, String matricule, String phone, String domaine) {
+        super(id, prenom, nom, categorie, email, matricule, phone, domaine);
 
     }
 

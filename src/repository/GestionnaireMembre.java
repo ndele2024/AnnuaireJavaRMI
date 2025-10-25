@@ -22,6 +22,7 @@ public class GestionnaireMembre implements IActionPersonnel {
                 Membre masked = new Membre();
                 masked.setPrenom(p.getPrenom());
                 masked.setNom(p.getNom());
+                masked.setId("Liste rouge");
                 masked.setRouge(true); // pour que l’UI/console sache qu’il est “liste rouge”
                 out.add(masked);
             } else {
