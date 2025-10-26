@@ -290,6 +290,45 @@ public class ConnexionBd implements IActionDb {
     }
 
     @Override
+    public List<Membre> executeselectRedList() {
+        String sql = """
+        SELECT id, nom, prenom, categorie, email, matricule, phone, domaine, isrouge
+        FROM membre
+        WHERE isrouge = ?
+        """;
+
+        List<Membre> membreList = new ArrayList<>();
+        open();
+        if (connection != null){
+            try {
+                PreparedStatement stmt = connection.prepareStatement(sql);
+                stmt.setBoolean(1, true);
+
+                try (ResultSet rs = stmt.executeQuery()) {
+                    while (rs.next()) {
+                        Membre membre = new Membre();
+                        membre.setId(rs.getString("id"));
+                        membre.setNom(rs.getString("nom"));
+                        membre.setPrenom(rs.getString("prenom"));
+                        membre.setCategorie(Categorie.valueOf(rs.getString("categorie").toUpperCase()));
+                        membre.setEmail(rs.getString("email"));
+                        membre.setMatricule(rs.getString("matricule"));
+                        membre.setPhone(rs.getString("phone"));
+                        membre.setDomaine(rs.getString("domaine"));
+                        membre.setRouge(rs.getBoolean("isrouge"));
+                        membreList.add(membre);
+                    }
+                }
+            } catch (SQLException e) {
+                System.out.println("erreur d'execution de la requete");
+                //throw new RuntimeException(e);
+            }
+        }
+        closeConnection();
+        return membreList;
+    }
+
+    @Override
     public int executeRemoveToRedList(String id) {
         String sql = "UPDATE membre SET isrouge = 0 WHERE id = ?";
         int ret = 0;

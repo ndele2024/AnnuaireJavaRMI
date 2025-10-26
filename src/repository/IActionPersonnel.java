@@ -22,4 +22,5 @@ public interface IActionPersonnel {
     boolean addToRedList(String matricule);
     boolean deleteToRedList(String matricule);
     boolean isInRedList(String matricule);
+    List<Membre> executeselectRedList();
 }

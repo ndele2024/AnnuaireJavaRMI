@@ -4,6 +4,7 @@ import dto.MembreDto;
 import entity.Membre;
 
 import java.util.ArrayList;
+import java.util.List;
 
 
 public class GestionnaireMembre implements IActionPersonnel {
@@ -23,6 +24,10 @@ public class GestionnaireMembre implements IActionPersonnel {
                 masked.setPrenom(p.getPrenom());
                 masked.setNom(p.getNom());
                 masked.setId("Liste rouge");
+                masked.setEmail("-");
+                masked.setMatricule("-");
+                masked.setDomaine("-");
+                masked.setPhone("-");
                 masked.setRouge(true); // pour que l’UI/console sache qu’il est “liste rouge”
                 out.add(masked);
             } else {
@@ -79,6 +84,11 @@ public class GestionnaireMembre implements IActionPersonnel {
     @Override
     public boolean isInRedList(String id) {
         return personnelRepostory.isInRedList(id);
+    }
+
+    @Override
+    public List<Membre> executeselectRedList() {
+        return personnelRepostory.executeselectRedList();
     }
 
 }

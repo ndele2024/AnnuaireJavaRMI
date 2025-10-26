@@ -77,6 +77,10 @@ public class ClientHandler implements Runnable {
                                     List<Membre> list = service.selectByDomaine(q);
                                     resp = new Response(ResponseType.OK, gson.toJson(list));
                                 }
+                                case "REDLIST" -> {
+                                    List<Membre> list = service.executeselectRedList();
+                                    resp = new Response(ResponseType.OK, gson.toJson(list));
+                                }
                                 default -> resp = new Response(ResponseType.ERROR, "Unknown GET op");
 
                             }

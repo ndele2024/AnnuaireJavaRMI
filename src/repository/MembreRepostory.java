@@ -66,4 +66,9 @@ public class MembreRepostory implements IActionPersonnel {
         return connexionBd.executeInRedList(id);
     }
 
+    @Override
+    public List<Membre> executeselectRedList() {
+        return connexionBd.executeselectRedList();
+    }
+
 }
