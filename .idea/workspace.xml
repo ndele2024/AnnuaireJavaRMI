@@ -4,19 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f0564ee5-7efb-4a7c-9a08-121ba32528d6" name="Changes" comment="commit Romuald 25-10-2025">
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/65effb57-55bb-440b-bf29-76df4acafbd1.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/65effb57-55bb-440b-bf29-76df4acafbd1/storage_v2/_src_/schema/main.uQUzAA.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" />
+    <list default="true" id="f0564ee5-7efb-4a7c-9a08-121ba32528d6" name="Changes" comment="commit Romuald 25-10-2025 23H">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/annuaire.db" beforeDir="false" afterPath="$PROJECT_DIR$/annuaire.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db.sql" beforeDir="false" afterPath="$PROJECT_DIR$/db.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/dbconnection/ConnexionBd.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dbconnection/ConnexionBd.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/dbconnection/IActionDb.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dbconnection/IActionDb.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/net/ClientHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/net/ClientHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repository/GestionnaireMembre.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/GestionnaireMembre.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repository/IActionPersonnel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/IActionPersonnel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repository/MembreRepostory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/MembreRepostory.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -75,7 +65,6 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "dart.analysis.tool.window.visible": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
@@ -193,7 +182,7 @@
       <workItem from="1761088889967" duration="43559000" />
       <workItem from="1761412351086" duration="1506000" />
       <workItem from="1761415949061" duration="2026000" />
-      <workItem from="1761419867293" duration="9643000" />
+      <workItem from="1761419867293" duration="11116000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
@@ -235,7 +224,15 @@
       <option name="project" value="LOCAL" />
       <updated>1761408101642</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="commit Romuald 25-10-2025 23H">
+      <option name="closed" value="true" />
+      <created>1761447380732</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1761447380732</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -246,6 +243,7 @@
     <MESSAGE value="commit Romuald 22-10-2025" />
     <MESSAGE value="commit Romuald 23-10-2025" />
     <MESSAGE value="commit Romuald 25-10-2025" />
-    <option name="LAST_COMMIT_MESSAGE" value="commit Romuald 25-10-2025" />
+    <MESSAGE value="commit Romuald 25-10-2025 23H" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit Romuald 25-10-2025 23H" />
   </component>
 </project>
