@@ -1,12 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="Serveur:jar" />
+    </artifacts-to-build>
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f0564ee5-7efb-4a7c-9a08-121ba32528d6" name="Changes" comment="commit Romuald 25-10-2025 23H">
+      <change afterPath="$PROJECT_DIR$/.idea/artifacts/Serveur_jar.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/META-INF/MANIFEST.MF" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/annuaire.db" beforeDir="false" afterPath="$PROJECT_DIR$/annuaire.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entity/Auxilliaire.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entity/Etudiant.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entity/Professeur.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/net/ClientConsole.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/repository/GestionnaireMembre.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/GestionnaireMembre.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/repository/IActionPersonnel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/IActionMembre.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/repository/MembreRepostory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/MembreRepository.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -65,17 +81,18 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "dart.analysis.tool.window.visible": "false",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/18192/OneDrive/Documents/projet/Projet Reseau2/client",
+    "last_opened_file_path": "C:/Users/18192/OneDrive/Documents/projet/Projet Reseau2/Serveur/out/artifacts/Serveur_jar",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
+    "project.structure.last.edited": "Artifacts",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
     "settings.editor.selected.configurable": "preferences.lookFeel",
@@ -94,6 +111,9 @@
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="entity" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\18192\OneDrive\Documents\projet\Projet Reseau2\Serveur\out\artifacts\Serveur_jar" />
     </key>
   </component>
   <component name="RunManager" selected="Application.Main">
@@ -182,7 +202,9 @@
       <workItem from="1761088889967" duration="43559000" />
       <workItem from="1761412351086" duration="1506000" />
       <workItem from="1761415949061" duration="2026000" />
-      <workItem from="1761419867293" duration="11116000" />
+      <workItem from="1761419867293" duration="12259000" />
+      <workItem from="1761453661840" duration="1536000" />
+      <workItem from="1761511793844" duration="6725000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
@@ -232,7 +254,15 @@
       <option name="project" value="LOCAL" />
       <updated>1761447380732</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="commit Romuald 25-10-2025 23H">
+      <option name="closed" value="true" />
+      <created>1761449260111</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1761449260111</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

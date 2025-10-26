@@ -7,11 +7,11 @@ import entity.Membre;
 
 import java.util.List;
 
-public class MembreRepostory implements IActionPersonnel {
+public class MembreRepository implements IActionMembre {
 
     private final IActionDb connexionBd;
 
-    public MembreRepostory(ConnexionBd connexionBd){
+    public MembreRepository(ConnexionBd connexionBd){
         this.connexionBd = connexionBd;
     }
     @Override

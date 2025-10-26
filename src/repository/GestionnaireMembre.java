@@ -7,12 +7,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class GestionnaireMembre implements IActionPersonnel {
+public class GestionnaireMembre implements IActionMembre {
 
-    private final IActionPersonnel personnelRepostory;
+    private final IActionMembre personnelRepostory;
 
-    public GestionnaireMembre(MembreRepostory membreRepostory) {
-        this.personnelRepostory = membreRepostory;
+    public GestionnaireMembre(MembreRepository membreRepository) {
+        this.personnelRepostory = membreRepository;
     }
 
     private java.util.List<Membre> applyRedListPolicy(java.util.List<Membre> raw) {

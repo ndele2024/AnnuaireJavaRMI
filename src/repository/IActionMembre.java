@@ -5,7 +5,7 @@ import entity.Membre;
 
 import java.util.List;
 
-public interface IActionPersonnel {
+public interface IActionMembre {
 
     //ecriture
     boolean add(MembreDto membreDto);
