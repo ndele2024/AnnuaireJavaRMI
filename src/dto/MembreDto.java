@@ -2,7 +2,9 @@ package dto;
 
 import entity.Categorie;
 
-public class MembreDto {
+import java.io.Serializable;
+
+public class MembreDto implements Serializable {
     private  String prenom;
     private String nom;
     private Categorie categorie;
