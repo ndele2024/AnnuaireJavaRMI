@@ -71,4 +71,9 @@ public class MembreRepository implements IActionMembre {
         return connexionBd.executeselectRedList();
     }
 
+    @Override
+    public boolean authenticateAdmin(String password) {
+        return false;
+    }
+
 }

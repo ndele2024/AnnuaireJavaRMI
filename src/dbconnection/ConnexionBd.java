@@ -364,5 +364,23 @@ public class ConnexionBd implements IActionDb {
         return result;
     }
 
+    @Override
+    public boolean authenticateAdmin(String password) {
+        String sql = "SELECT password FROM admin_password";
+        boolean result = false;
+        open();
+        if (connection != null) {
+            try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+                try (ResultSet rs = stmt.executeQuery()) {
+                    if (rs.next()) result = rs.getString("password").equals(password);
+                }
+            } catch (SQLException e) {
+                System.out.println("Erreur inRedList: " + e.getMessage());
+            }
+        }
+        closeConnection();
+        return result;
+    }
+
 
 }

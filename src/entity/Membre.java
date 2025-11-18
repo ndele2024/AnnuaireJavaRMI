@@ -1,6 +1,8 @@
 package entity;
 
-public class Membre {
+import java.io.Serializable;
+
+public class Membre implements Serializable {
     private String id;
     private  String prenom;
     private String nom;

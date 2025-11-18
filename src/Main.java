@@ -2,10 +2,16 @@ import dbconnection.ConnexionBd;
 import net.ClientHandler;
 import repository.GestionnaireMembre;
 import repository.MembreRepository;
+import rmi.IRmiMembreService;
+import rmi.RmiMembreService;
 
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.rmi.NotBoundException;
+import java.rmi.RemoteException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
 import java.util.Scanner;
 
 public class Main {
@@ -41,16 +47,27 @@ public class Main {
         // Backend partagé (ConnexionBd ouvre/ferme à chaque appel → thread-safe pour notre usage)
         ConnexionBd conn = new ConnexionBd("annuaire.db");
         MembreRepository repo = new MembreRepository(conn);
-        GestionnaireMembre service = new GestionnaireMembre(repo);
+        GestionnaireMembre gestionnaireMembre = new GestionnaireMembre(repo);
 
+        /*
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             System.out.println("SERVER(JSON): démarré sur le port " + port);
             while (true) {
                 System.out.println("En attente des connexions clients ...");
                 Socket client = serverSocket.accept();
-                Thread thread = new Thread(new ClientHandler(client, service));
+                Thread thread = new Thread(new ClientHandler(client, gestionnaireMembre));
                 thread.start();
             }
+        }
+         */
+        try {
+            System.out.println("SERVER(JSON): démarré sur le port " + port);
+            IRmiMembreService rmiMembreService = new RmiMembreService(gestionnaireMembre);
+            Registry registry = LocateRegistry.createRegistry(port);
+            registry.rebind("RmiMembreService", rmiMembreService);
+            System.out.println("En attente des connexions clients ...");
+        } catch (RemoteException e) {
+            e.printStackTrace();
         }
     }
 

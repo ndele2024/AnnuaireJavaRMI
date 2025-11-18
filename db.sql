@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS membre (
     matricule VARCHAR(20) default NULL
     );
 
+
 CREATE TRIGGER IF NOT EXISTS generate_id
     AFTER INSERT ON membre
     FOR EACH ROW
@@ -25,6 +26,12 @@ END;
 CREATE INDEX IF NOT EXISTS idx_personnel_nom_prenom ON membre(nom, prenom);
 CREATE INDEX IF NOT EXISTS idx_personnel_categorie ON membre(categorie);
 CREATE INDEX IF NOT EXISTS idx_personnel_email ON membre(email);
+
+create table admin_password(
+                               password varchar(30) not null
+);
+
+insert into admin_password values ("admin123");
 
 INSERT INTO membre (nom, prenom, categorie, email, phone, domaine, isrouge, matricule)
 VALUES

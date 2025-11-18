@@ -45,7 +45,7 @@ public class ClientHandler implements Runnable {
                     Request req = gson.fromJson(line, Request.class);
                     System.out.println(req.getData());
                     System.out.println(req.getType()); System.out.println(req.getData());
-                    if (req == null || req.getType() == null) {
+                    if (req.getType() == null) {
                         resp = new Response(ResponseType.ERROR, "Bad request");
                         out.println(gson.toJson(resp));
                         continue;

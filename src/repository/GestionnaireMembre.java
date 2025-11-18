@@ -9,10 +9,10 @@ import java.util.List;
 
 public class GestionnaireMembre implements IActionMembre {
 
-    private final IActionMembre personnelRepostory;
+    private final IActionMembre membreRepostory;
 
     public GestionnaireMembre(MembreRepository membreRepository) {
-        this.personnelRepostory = membreRepository;
+        this.membreRepostory = membreRepository;
     }
 
     private java.util.List<Membre> applyRedListPolicy(java.util.List<Membre> raw) {
@@ -40,55 +40,60 @@ public class GestionnaireMembre implements IActionMembre {
 
     @Override
     public boolean add(MembreDto membreDto) {
-        return personnelRepostory.add(membreDto);
+        return membreRepostory.add(membreDto);
     }
 
     @Override
     public boolean update(MembreDto membreDto, String id) {
-        return personnelRepostory.update(membreDto, id);
+        return membreRepostory.update(membreDto, id);
     }
 
     @Override
     public boolean delete(String id) {
-        return personnelRepostory.delete(id);
+        return membreRepostory.delete(id);
     }
 
     @Override
     public java.util.List<Membre> find(String text) {
-        return applyRedListPolicy(personnelRepostory.find(text));
+        return applyRedListPolicy(membreRepostory.find(text));
     }
 
     @Override
     public java.util.List<Membre> selectByCategorie(String categorie) {
-        return applyRedListPolicy(personnelRepostory.selectByCategorie(categorie));
+        return applyRedListPolicy(membreRepostory.selectByCategorie(categorie));
     }
 
     @Override
     public java.util.List<Membre> selectByDomaine(String domaine) {
         // 1) on récupère depuis la BD
-        java.util.List<Membre> list = personnelRepostory.selectByDomaine(domaine);
+        java.util.List<Membre> list = membreRepostory.selectByDomaine(domaine);
         // 2) on applique la règle “liste rouge”
         return applyRedListPolicy(list);
     }
 
     @Override
     public boolean addToRedList(String id) {
-        return personnelRepostory.addToRedList(id);
+        return membreRepostory.addToRedList(id);
     }
 
     @Override
     public boolean deleteToRedList(String id) {
-        return personnelRepostory.deleteToRedList(id);
+        return membreRepostory.deleteToRedList(id);
     }
 
     @Override
     public boolean isInRedList(String id) {
-        return personnelRepostory.isInRedList(id);
+        return membreRepostory.isInRedList(id);
     }
 
     @Override
     public List<Membre> executeselectRedList() {
-        return personnelRepostory.executeselectRedList();
+        return membreRepostory.executeselectRedList();
+    }
+
+    @Override
+    public boolean authenticateAdmin(String password) {
+        return false;
     }
 
 }

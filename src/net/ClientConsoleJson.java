@@ -2,17 +2,25 @@ package net;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+import dto.MembreDto;
 import entity.*;
 import entity.Membre;
+import rmi.IRmiMembreService;
 
 import java.io.*;
 import java.lang.reflect.Type;
 import java.net.Socket;
+import java.rmi.NotBoundException;
+import java.rmi.RemoteException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
 import java.util.*;
 
 public class ClientConsoleJson {
 
     public static void main(String[] args) {
+
+        /*
         String host = "localhost";
         int port = 5000;
         Gson gson = new Gson();
@@ -121,6 +129,9 @@ public class ClientConsoleJson {
         } catch (IOException e) {
             System.out.println("Client: impossible de se connecter au serveur (" + e.getMessage() + ")");
         }
+        /*
+
+
     }
 
     private static void printHelp() {
@@ -156,6 +167,26 @@ public class ClientConsoleJson {
                     p.isRouge() ? "ROUGE" : ""
             );
             System.out.println(" - " + line);
+        }
+         */
+
+        try {
+            Registry registry = LocateRegistry.getRegistry("localhost", 51000);
+            IRmiMembreService rmiMembreService = (IRmiMembreService) registry.lookup("RmiMembreService");
+            if(rmiMembreService.addMembre(new MembreDto("toto", "bobo", Categorie.ETUDIANT, "toto@abc", "ET001", "", ""))){
+                System.out.println("Membre Ajouter avec succes : ");
+            }
+            if(rmiMembreService.addMembre(new MembreDto("nana", "fafa", Categorie.AUXILLIAIRE, "nana@abc", "ET002", "123456789", ""))){
+                System.out.println("Membre Ajouter avec succes : ");
+            }
+
+            System.out.println("recherche des membres '...to...'");
+            System.out.println(rmiMembreService.findMembre("to"));
+
+
+
+        } catch (RemoteException | NotBoundException e) {
+            e.printStackTrace();
         }
     }
 
