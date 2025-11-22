@@ -18,5 +18,5 @@ public interface IRmiMembreService extends Remote {
     boolean updateMembre(MembreDto membreDto, String id) throws RemoteException;
     boolean deleteMembre(String id) throws RemoteException;
     boolean removeToRedList(String id) throws RemoteException;
-
+    boolean updatePasswordAdmin(String newPassword) throws RemoteException;
 }

@@ -93,7 +93,12 @@ public class GestionnaireMembre implements IActionMembre {
 
     @Override
     public boolean authenticateAdmin(String password) {
-        return false;
+        return membreRepostory.authenticateAdmin(password);
+    }
+
+    @Override
+    public boolean updatePasswordAdmin(String newPassword) {
+        return membreRepostory.updatePasswordAdmin(newPassword);
     }
 
 }

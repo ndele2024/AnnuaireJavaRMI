@@ -24,4 +24,5 @@ public interface IActionMembre {
     boolean isInRedList(String matricule);
     List<Membre> executeselectRedList();
     boolean authenticateAdmin(String password);
+    boolean updatePasswordAdmin(String newPassword);
 }

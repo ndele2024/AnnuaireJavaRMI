@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="RmiMembreService">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/out/artifacts/RmiMembreService_jar/RmiMembreService.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -73,7 +73,12 @@ public class MembreRepository implements IActionMembre {
 
     @Override
     public boolean authenticateAdmin(String password) {
-        return false;
+        return connexionBd.authenticateAdmin(password);
+    }
+
+    @Override
+    public boolean updatePasswordAdmin(String newPassword) {
+        return connexionBd.updatePasswordAdmin(newPassword);
     }
 
 }

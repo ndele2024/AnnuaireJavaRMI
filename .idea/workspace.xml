@@ -9,27 +9,32 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f0564ee5-7efb-4a7c-9a08-121ba32528d6" name="Changes" comment="commit final">
-      <change afterPath="$PROJECT_DIR$/src/entity/AbstractRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/entity/AbstractResponse.java" afterDir="false" />
+    <list default="true" id="f0564ee5-7efb-4a7c-9a08-121ba32528d6" name="Changes" comment="commit final pour deuxième partie">
+      <change afterPath="$PROJECT_DIR$/RmiMembreService/RmiMembreService.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RmiMembreService/src/dto/MembreDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RmiMembreService/src/entity/Categorie.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/RmiMembreService/src/entity/Membre.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/net/JsonParser.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/requestStrategy/IRequestStrategy.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/rmi/IRmiMembreService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/rmi/RmiMembreService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/artifacts/Serveur_jar.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/artifacts/Serveur_jar.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Serveur.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Serveur.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/annuaire.db" beforeDir="false" afterPath="$PROJECT_DIR$/annuaire.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db.sql" beforeDir="false" afterPath="$PROJECT_DIR$/db.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/dbconnection/ConnexionBd.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dbconnection/ConnexionBd.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/dbconnection/IActionDb.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dbconnection/IActionDb.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/dto/MembreDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/dto/MembreDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entity/Membre.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/entity/Membre.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/entity/Response.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/entity/Response.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entity/Request.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entity/RequestType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entity/Response.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entity/ResponseType.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/net/ClientConsoleJson.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/net/ClientConsoleJson.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/net/ClientHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/net/ClientHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/net/ClientHandler.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/repository/GestionnaireMembre.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/GestionnaireMembre.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/repository/IActionMembre.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/IActionMembre.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/repository/MembreRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/repository/MembreRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/requestStrategy/IRequestStrategy.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/rmi/IRmiMembreService.java" beforeDir="false" afterPath="$PROJECT_DIR$/RmiMembreService/src/rmi/IRmiMembreService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/rmi/RmiMembreService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/rmi/RmiMembreService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,49 +82,50 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.ClientConsole.executor&quot;: &quot;Run&quot;,
-    &quot;Application.ClientConsoleJson.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Server.executor&quot;: &quot;Run&quot;,
-    &quot;Application.TestDb.executor&quot;: &quot;Run&quot;,
-    &quot;Application.TestRedListMask.executor&quot;: &quot;Run&quot;,
-    &quot;Application.TestSelectByDomaine.executor&quot;: &quot;Run&quot;,
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;true&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/18192/OneDrive/Documents/projet/Projet Reseau2/Serveur/out/artifacts/Serveur_jar&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
-    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.ClientConsole.executor": "Run",
+    "Application.ClientConsoleJson.executor": "Run",
+    "Application.Main.executor": "Run",
+    "Application.Server.executor": "Run",
+    "Application.TestDb.executor": "Run",
+    "Application.TestRedListMask.executor": "Run",
+    "Application.TestSelectByDomaine.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "true",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "jdk.selected.JAVA_MODULE": "21",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/18192/OneDrive/Documents/projet/Projet Reseau2/Serveur/out/artifacts/Serveur_jar",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "show.migrate.to.gradle.popup": "false",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;sqlite&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "sqlite"
     ],
-    &quot;com.intellij.ide.scratch.LRUPopupBuilder$1/SQL Dialect&quot;: [
-      &quot;SQLite&quot;
+    "com.intellij.ide.scratch.LRUPopupBuilder$1/SQL Dialect": [
+      "SQLite"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="entity" />
@@ -127,6 +133,12 @@
     </key>
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\18192\OneDrive\Documents\projet\Projet Reseau2\Serveur\out\artifacts\Serveur_jar" />
+      <recent name="C:\Users\18192\OneDrive\Documents\projet\Projet Reseau2\Serveur\RmiMembreService\src\entity" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="entity" />
+      <recent name="dto" />
+      <recent name="rmi" />
     </key>
   </component>
   <component name="RunManager" selected="Application.Main">
@@ -185,8 +197,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.ClientConsoleJson" />
         <item itemvalue="Application.Main" />
+        <item itemvalue="Application.ClientConsoleJson" />
         <item itemvalue="Application.TestRedListMask" />
         <item itemvalue="Application.Server" />
         <item itemvalue="Application.ClientConsole" />
@@ -222,6 +234,8 @@
       <workItem from="1762814243599" duration="11850000" />
       <workItem from="1763405364265" duration="7228000" />
       <workItem from="1763482119800" duration="43000" />
+      <workItem from="1763492209385" duration="8012000" />
+      <workItem from="1763754268919" duration="10085000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
@@ -287,7 +301,23 @@
       <option name="project" value="LOCAL" />
       <updated>1761522357863</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="commit final">
+      <option name="closed" value="true" />
+      <created>1763493147435</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1763493147435</updated>
+    </task>
+    <task id="LOCAL-00010" summary="commit final pour deuxième partie">
+      <option name="closed" value="true" />
+      <created>1763493219893</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1763493219893</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -300,6 +330,7 @@
     <MESSAGE value="commit Romuald 25-10-2025" />
     <MESSAGE value="commit Romuald 25-10-2025 23H" />
     <MESSAGE value="commit final" />
-    <option name="LAST_COMMIT_MESSAGE" value="commit final" />
+    <MESSAGE value="commit final pour deuxième partie" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit final pour deuxième partie" />
   </component>
 </project>

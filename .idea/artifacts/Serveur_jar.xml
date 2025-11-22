@@ -4,6 +4,7 @@
     <root id="archive" name="Serveur.jar">
       <element id="module-output" name="Serveur" />
       <element id="extracted-dir" path="$PROJECT_DIR$/lib/gson-2.10.1.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/out/artifacts/RmiMembreService_jar/RmiMembreService.jar" path-in-jar="/" />
       <element id="extracted-dir" path="$PROJECT_DIR$/lib/sqlite-jdbc-3.49.0.0.jar" path-in-jar="/" />
     </root>
   </artifact>

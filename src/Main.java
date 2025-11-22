@@ -1,14 +1,10 @@
 import dbconnection.ConnexionBd;
-import net.ClientHandler;
 import repository.GestionnaireMembre;
 import repository.MembreRepository;
 import rmi.IRmiMembreService;
 import rmi.RmiMembreService;
 
 import java.io.IOException;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;

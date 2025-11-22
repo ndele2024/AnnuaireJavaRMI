@@ -19,4 +19,5 @@ public interface IActionDb {
     int executeRemoveToRedList(String id);
     boolean executeInRedList(String id);
     boolean authenticateAdmin(String password);
+    boolean updatePasswordAdmin(String newPassword);
 }

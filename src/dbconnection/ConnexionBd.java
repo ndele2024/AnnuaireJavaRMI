@@ -21,7 +21,7 @@ public class ConnexionBd implements IActionDb {
         try {
             // Établissement de la connexion
             connection = DriverManager.getConnection(url);
-            System.out.println("Connexion à la base de donnée réussie");
+            //System.out.println("Connexion à la base de donnée réussie");
         } catch (SQLException e) {
             //connection = null;
             System.out.println("Echec de la connexion à la BD "+ e.getMessage());
@@ -33,7 +33,7 @@ public class ConnexionBd implements IActionDb {
         try {
             if(connection != null) {
                 connection.close();
-                System.out.println("Fermeture de la connexion à la BD");
+                //System.out.println("Fermeture de la connexion à la BD");
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -376,6 +376,23 @@ public class ConnexionBd implements IActionDb {
                 }
             } catch (SQLException e) {
                 System.out.println("Erreur inRedList: " + e.getMessage());
+            }
+        }
+        closeConnection();
+        return result;
+    }
+
+    @Override
+    public boolean updatePasswordAdmin(String newPassword) {
+        String sql = "UPDATE admin_password SET password = ?";
+        boolean result = false;
+        open();
+        if (connection != null) {
+            try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+                stmt.setString(1, newPassword);
+                result = stmt.executeUpdate() == 1;
+            } catch (SQLException e) {
+                System.out.println("Erreur removeToRedList: " + e.getMessage());
             }
         }
         closeConnection();
